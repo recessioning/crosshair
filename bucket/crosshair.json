@@ -1,0 +1,9 @@
+{
+    "version":  "0.1.0",
+	"description": "static dot crosshair overlay",
+    "license":  "MIT",
+    "url":  "https://github.com/recessioning/crosshair/releases/download/0.1.0/crosshair.zip",
+    "homepage":  "https://github.com/recessioning/crosshair",
+    "hash":  "2c739aa84893b939e7b4543cbbec8b892b7c7bf637f4ca24191c163886f85f42",
+    "bin":  "crosshair.exe"
+}
