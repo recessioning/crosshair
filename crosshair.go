@@ -1,12 +1,10 @@
-// crosshair.go
-// Build: go build -ldflags "-H=windowsgui -s -w" -o crosshair.exe
-
 package main
 
 import (
 	"flag"
 	"fmt"
 	"maps"
+	"os"
 	"runtime"
 	"slices"
 	"strconv"
@@ -44,16 +42,18 @@ var (
 	pStockObj    = gdi32.NewProc("GetStockObject")
 	pEllipse     = gdi32.NewProc("Ellipse")
 
-	pModuleHandle = kernel32.NewProc("GetModuleHandleW")
+	pModuleHandle  = kernel32.NewProc("GetModuleHandleW")
+	pCreateMutex   = kernel32.NewProc("CreateMutexW")
+	pAttachConsole = kernel32.NewProc("AttachConsole")
 )
 
 const keyColor = 0x00FF00FF // magenta, treated as transparent
 
 var (
-	size       int32	= 4
+	size       int32 = 4
 	color      uintptr
 	tick       int
-	visible    bool 	= true
+	visible    bool = true
 	hideOnHold bool
 )
 
@@ -155,6 +155,14 @@ func wndProc(hwnd, m, w, l uintptr) uintptr {
 func main() {
 	runtime.LockOSThread() // window and message loop must stay on one thread
 
+	if r, _, _ := pAttachConsole.Call(^uintptr(0)); r != 0 {
+		if f, err := os.OpenFile("CONOUT$", os.O_WRONLY, 0); err == nil {
+			os.Stdout = f
+			os.Stderr = f
+			flag.CommandLine.SetOutput(f)
+		}
+	}
+
 	sz := flag.Int("size", 4, "dot size in pixels")
 
 	names := strings.Join(slices.Sorted(maps.Keys(colors)), ", ")
@@ -163,6 +171,12 @@ func main() {
 
 	flag.BoolVar(&hideOnHold, "hide", false, "hide the crosshair when right click is held")
 	flag.Parse()
+
+	name, _ := syscall.UTF16PtrFromString(`Local\crosshair-overlay`)
+	_, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
+	if errno, ok := err.(syscall.Errno); ok && errno == 183 { // ERROR_ALREADY_EXISTS
+		os.Exit(1)
+	}
 
 	size = 1
 	if *sz > 0 {
@@ -214,7 +228,9 @@ func main() {
 		0, 0, hInst, 0,
 	)
 
-	if hwnd == 0 { return }
+	if hwnd == 0 {
+		return
+	}
 
 	pSetLayeredAttr.Call(hwnd, keyColor, 0, 1)        // LWA_COLORKEY
 	pShowWindow.Call(hwnd, 4)                         // SW_SHOWNOACTIVATE
