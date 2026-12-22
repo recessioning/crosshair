@@ -1,9 +1,13 @@
 {
-    "version":  "0.1.0",
-	"description": "static dot crosshair overlay",
-    "license":  "MIT",
-    "url":  "https://github.com/recessioning/crosshair/releases/download/0.1.0/crosshair.zip",
-    "homepage":  "https://github.com/recessioning/crosshair",
-    "hash":  "2c739aa84893b939e7b4543cbbec8b892b7c7bf637f4ca24191c163886f85f42",
-    "bin":  "crosshair.exe"
+    "version": "0.2.0",
+    "description": "static dot crosshair overlay",
+    "license": "MIT",
+    "url": "https://github.com/recessioning/crosshair/releases/download/0.2.0/crosshair-0.2.0.zip",
+    "homepage": "https://github.com/recessioning/crosshair",
+    "hash": "35ba320ca5a5271bf3c0d5042d9ce4dbd3f8797f1498df352c66ece5b51b0e6b",
+    "bin": "crosshair.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/recessioning/crosshair/releases/download/$version/crosshair-$version.zip"
+    }
 }
