@@ -4,7 +4,7 @@
     "license": "MIT",
     "url": "https://github.com/recessioning/crosshair/releases/download/0.2.0/crosshair-0.2.0.zip",
     "homepage": "https://github.com/recessioning/crosshair",
-    "hash": "35ba320ca5a5271bf3c0d5042d9ce4dbd3f8797f1498df352c66ece5b51b0e6b",
+    "hash": "8d8aaec87e0187149c56247346ed22b1bdcd3c0979244ae97142b284e1d3cac8",
     "bin": "crosshair.exe",
     "checkver": "github",
     "autoupdate": {
